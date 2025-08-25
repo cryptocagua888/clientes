@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Acceso Clientes Cryptocagua</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0f0f0f;
+      color: #00ffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background-color: #1a1a1a;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #00ffff;
+      width: 100%;
+      max-width: 400px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background-color: #2a2a2a;
+      color: #ffffff;
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #00ffff;
+      color: #000000;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #00dddd;
+    }
+    .error {
+      color: #ff4d4d;
+      text-align: center;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔐 Acceso exclusivo</h2>
+    <label for="correo">Correo autorizado:</label>
+    <input type="text" id="correo" placeholder="ejemplo@correo.com">
+    <button onclick="validarAcceso()">Ingresar</button>
+    <p id="error" class="error">Correo no autorizado</p>
+  </div>
+
+  <script>
+    const autorizados = [
+      "570441276@qq.com",
+      "zitouneanthony@gmail.com",
+      "jesusmonro6@gmail.com",
+      "carlos@gmail.com",
+      "vicalebg.47@gmail.com",
+      "Francontra@gmail.com"
+    ];
+
+    function validarAcceso() {
+      const correo = document.getElementById("correo").value.trim().toLowerCase();
+      const errorMsg = document.getElementById("error");
+
+      if (autorizados.includes(correo)) {
+        errorMsg.style.display = "none";
+        window.location.href = "https://sites.google.com/view/clientes-cryptocagua/p%C3%A1gina-principal";
+      } else {
+        errorMsg.style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
